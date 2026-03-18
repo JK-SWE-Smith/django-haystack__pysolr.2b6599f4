@@ -140,7 +140,7 @@ def clean_xml_string(s):
 
     http://stackoverflow.com/questions/8733233/filtering-out-certain-bytes-in-python
     """
-    return VALID_XML_CHARS_REGEX.sub("", s)
+    return "".join(VALID_XML_CHARS_REGEX.findall(s))
 
 
 class SolrError(Exception):
