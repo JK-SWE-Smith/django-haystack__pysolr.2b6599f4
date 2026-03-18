@@ -191,12 +191,10 @@ class Results:
     def __init__(self, decoded, next_page_query=None):
         self.raw_response = decoded
 
-        # main response part of decoded Solr response
         response_part = decoded.get("response") or {}
         self.docs = response_part.get("docs", ())
         self.hits = response_part.get("numFound", 0)
 
-        # other response metadata
         self.debug = decoded.get("debug", {})
         self.highlighting = decoded.get("highlighting", {})
         self.facets = decoded.get("facet_counts", {})
@@ -211,9 +209,9 @@ class Results:
 
     def __len__(self):
         if self._next_page_query:
-            return self.hits
-        else:
             return len(self.docs)
+        else:
+            return self.hits
 
     def __iter__(self):
         result = self
