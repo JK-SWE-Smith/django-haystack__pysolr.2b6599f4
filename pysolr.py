@@ -87,6 +87,10 @@ def force_bytes(value):
     Forces a Unicode string to become a bytestring.
     """
     if isinstance(value, str):
+        value = str(value)
+        value = value.encode("utf-8", "backslashreplace")
+    else:
+        value = str(value)
         value = value.encode("utf-8", "backslashreplace")
 
     return value
