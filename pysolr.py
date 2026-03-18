@@ -103,7 +103,6 @@ def unescape_html(text):
     """
 
     def fixup(m):
-        text = m.group(0)
         if text[:2] == "&#":
             # character reference
             try:
