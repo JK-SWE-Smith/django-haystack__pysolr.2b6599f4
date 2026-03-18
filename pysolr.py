@@ -189,7 +189,6 @@ class Results:
     """
 
     def __init__(self, decoded, next_page_query=None):
-        self.raw_response = decoded
 
         # main response part of decoded Solr response
         response_part = decoded.get("response") or {}
@@ -200,7 +199,6 @@ class Results:
         self.debug = decoded.get("debug", {})
         self.highlighting = decoded.get("highlighting", {})
         self.facets = decoded.get("facet_counts", {})
-        self.spellcheck = decoded.get("spellcheck", {})
         self.stats = decoded.get("stats", {})
         self.qtime = decoded.get("responseHeader", {}).get("QTime", None)
         self.grouped = decoded.get("grouped", {})
