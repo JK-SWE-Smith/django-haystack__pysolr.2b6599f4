@@ -218,8 +218,6 @@ class Results:
     def __iter__(self):
         result = self
         while result:
-            for d in result.docs:
-                yield d
             result = result._next_page_query and result._next_page_query()
 
 
