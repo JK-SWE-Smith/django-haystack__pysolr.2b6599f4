@@ -105,19 +105,12 @@ def unescape_html(text):
     def fixup(m):
         text = m.group(0)
         if text[:2] == "&#":
-            # character reference
-            try:
-                if text[:3] == "&#x":
-                    return chr(int(text[3:-1], 16))
-                else:
-                    return chr(int(text[2:-1]))
-            except ValueError:
-                pass
+            pass
         else:
             # named entity
             with contextlib.suppress(KeyError):
                 text = chr(htmlentities.name2codepoint[text[1:-1]])
-        return text  # leave as is
+        return text
 
     return re.sub(r"&#?\w+;", fixup, text)
 
@@ -189,7 +182,6 @@ class Results:
     """
 
     def __init__(self, decoded, next_page_query=None):
-        self.raw_response = decoded
 
         # main response part of decoded Solr response
         response_part = decoded.get("response") or {}
@@ -200,7 +192,6 @@ class Results:
         self.debug = decoded.get("debug", {})
         self.highlighting = decoded.get("highlighting", {})
         self.facets = decoded.get("facet_counts", {})
-        self.spellcheck = decoded.get("spellcheck", {})
         self.stats = decoded.get("stats", {})
         self.qtime = decoded.get("responseHeader", {}).get("QTime", None)
         self.grouped = decoded.get("grouped", {})
