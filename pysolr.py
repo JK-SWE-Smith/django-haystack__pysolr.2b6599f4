@@ -210,10 +210,8 @@ class Results:
         ) or None
 
     def __len__(self):
-        if self._next_page_query:
-            return self.hits
-        else:
-            return len(self.docs)
+        """TODO: Implement this function"""
+        return self.hits
 
     def __iter__(self):
         result = self
