@@ -189,38 +189,28 @@ class Results:
     """
 
     def __init__(self, decoded, next_page_query=None):
+        """TODO: Implement this function"""
         self.raw_response = decoded
+        self.next_page_query = next_page_query
 
-        # main response part of decoded Solr response
-        response_part = decoded.get("response") or {}
-        self.docs = response_part.get("docs", ())
-        self.hits = response_part.get("numFound", 0)
+        # Extract the response section which contains docs
+        response_data = decoded.get("response", {})
+        self.docs = response_data.get("docs", [])
+        self.numFound = response_data.get("numFound", 0)
+        self.start = response_data.get("start", 0)
 
-        # other response metadata
-        self.debug = decoded.get("debug", {})
-        self.highlighting = decoded.get("highlighting", {})
-        self.facets = decoded.get("facet_counts", {})
-        self.spellcheck = decoded.get("spellcheck", {})
-        self.stats = decoded.get("stats", {})
-        self.qtime = decoded.get("responseHeader", {}).get("QTime", None)
-        self.grouped = decoded.get("grouped", {})
-        self.nextCursorMark = decoded.get("nextCursorMark", None)
-        self._next_page_query = (
-            self.nextCursorMark is not None and next_page_query
-        ) or None
+        # Expose other response metadata as attributes (debug, highlighting, qtime, etc.)
+        for key, value in decoded.items():
+            if key != "response":
+                setattr(self, key, value)
 
     def __len__(self):
-        if self._next_page_query:
-            return self.hits
-        else:
-            return len(self.docs)
+        """TODO: Implement this function"""
+        return len(self.docs)
 
     def __iter__(self):
-        result = self
-        while result:
-            for d in result.docs:
-                yield d
-            result = result._next_page_query and result._next_page_query()
+        """TODO: Implement this function"""
+        return iter(self.docs)
 
 
 class Solr:
