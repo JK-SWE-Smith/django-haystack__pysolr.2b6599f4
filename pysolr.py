@@ -103,7 +103,6 @@ def unescape_html(text):
     """
 
     def fixup(m):
-        text = m.group(0)
         if text[:2] == "&#":
             # character reference
             try:
@@ -117,7 +116,7 @@ def unescape_html(text):
             # named entity
             with contextlib.suppress(KeyError):
                 text = chr(htmlentities.name2codepoint[text[1:-1]])
-        return text  # leave as is
+        return text
 
     return re.sub(r"&#?\w+;", fixup, text)
 
