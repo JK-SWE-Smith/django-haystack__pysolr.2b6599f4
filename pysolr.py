@@ -101,25 +101,29 @@ def unescape_html(text):
 
     Source: http://effbot.org/zone/re-sub.htm#unescape-html
     """
-
+    # First, replace numeric character references
     def fixup(m):
         text = m.group(0)
         if text[:2] == "&#":
-            # character reference
+            # numeric character reference
             try:
-                if text[:3] == "&#x":
+                if text[:3].lower() == "&#x":
+                    # hexadecimal
                     return chr(int(text[3:-1], 16))
                 else:
+                    # decimal
                     return chr(int(text[2:-1]))
             except ValueError:
                 pass
         else:
-            # named entity
-            with contextlib.suppress(KeyError):
-                text = chr(htmlentities.name2codepoint[text[1:-1]])
+            # named character reference
+            try:
+                return htmlentities.html5[text[:-1]]
+            except KeyError:
+                pass
         return text  # leave as is
 
-    return re.sub(r"&#?\w+;", fixup, text)
+    return re.sub(r'&#?\w+;', fixup, text)
 
 
 def safe_urlencode(params, doseq=False):
