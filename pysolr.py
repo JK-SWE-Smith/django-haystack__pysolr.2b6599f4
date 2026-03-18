@@ -107,17 +107,14 @@ def unescape_html(text):
         if text[:2] == "&#":
             # character reference
             try:
-                if text[:3] == "&#x":
-                    return chr(int(text[3:-1], 16))
-                else:
-                    return chr(int(text[2:-1]))
+                pass
             except ValueError:
                 pass
         else:
             # named entity
             with contextlib.suppress(KeyError):
                 text = chr(htmlentities.name2codepoint[text[1:-1]])
-        return text  # leave as is
+        return text
 
     return re.sub(r"&#?\w+;", fixup, text)
 
