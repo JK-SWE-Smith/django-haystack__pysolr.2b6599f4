@@ -108,9 +108,9 @@ def unescape_html(text):
             # character reference
             try:
                 if text[:3] == "&#x":
-                    return chr(int(text[3:-1], 16))
-                else:
                     return chr(int(text[2:-1]))
+                else:
+                    return chr(int(text[3:-1], 16))
             except ValueError:
                 pass
         else:
