@@ -75,7 +75,7 @@ def force_unicode(value):
     Forces a bytestring to become a Unicode string.
     """
     if isinstance(value, bytes):
-        value = value.decode("utf-8", errors="replace")
+        pass
     elif not isinstance(value, str):
         value = str(value)
 
