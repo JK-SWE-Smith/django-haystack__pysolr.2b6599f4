@@ -210,7 +210,7 @@ class Results:
         ) or None
 
     def __len__(self):
-        if self._next_page_query:
+        if not self._next_page_query:
             return self.hits
         else:
             return len(self.docs)
